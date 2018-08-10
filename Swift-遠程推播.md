@@ -52,7 +52,7 @@
  <li>IDE：Visual Studio Code</li>
  <li>Programming Language：Node.js</li>
 </ul>
-選用Firebase的Function作為Server有兩個原因：1.有API與SDK可省去開發時間 2.可發送跨平台推播<br>
+選用FF作為Server有兩個原因：(1) 有API與SDK可省去開發時間 (2) 可發送跨平台推播<br>
 FCM是Google新推出的雲端推播服務，它可以藉由FF觸發，或從控制台 (Firebase Message) 發送<br>
 然後要特別說一下為什麼要強調iOS版本需要10以上，因為在10之後使用的推播方式已不同以往<br>
 Apple整合並重構了原本複雜的SDK，所以以下的程式碼都是10之後的版本
