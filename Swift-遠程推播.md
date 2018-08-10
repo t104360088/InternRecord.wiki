@@ -16,14 +16,14 @@
 所以這篇文章只會提到遠程推播的實作方式，如果想使用本地推播可以觀看這篇文章[本地推播實作](https://medium.com/@mikru168/ios-%E6%9C%AC%E5%9C%B0%E9%80%9A%E7%9F%A5-local-notification-b25229f279ec)<br>
 現在已經了解是否需要推播，以及該使用哪種類型之後，馬上就來看看遠程推播的原理吧！
 # 推播原理
-在ios中開發遠程推播並不難，但往往讓人覺得麻煩，因為Apple有很多安全的機制<br>
-所以有很多步驟，包含：App端註冊與處理推播、製作Apple證書或金鑰、伺服器架設與發送推播<br>
+在iOS中開發遠程推播並不難，但往往讓人覺得麻煩，它就如同上架一樣需要設定、製作證書<br>
+零零總總的步驟包含：App端註冊與處理推播、製作Apple證書或金鑰、伺服器架設與發送推播<br>
 但是不用緊張，下面會依依實作給大家看，在了解原理之前，先解釋幾個待會會出現的專有名詞<br>
 <ul>
  <li>DeviceToken：類似一種識別證，推播發送後就是用它來辨別要發送給誰</li>
  <li>SSL憑證：全名SecureSocketsLayer，安全通訊技術，防止兩個系統間發送的資料被讀取及修改</li>
  <li>APNs：全名ApplePushNotificationService，Apple提供連線服務的伺服器</li>
- <li>Provider：發送推播的伺服器，類似供應商、寄件人</li>
+ <li>Provider：產生推播的工具，如伺服器</li>
 </ul>
 
 以下是推播的原理概述
@@ -37,3 +37,22 @@
 
 ![推播原理](https://i.imgur.com/WbRtr6q.png)
 ![推播原理2](https://i.imgur.com/W2DWWWI.png)
+# 環境配置與前置作業
+## 環境配置-App端
+<ul>
+ <li>IDE：Xcode 9</li>
+ <li>iOS Version：10 and the above</li>
+ <li>Programming Language：Swift</li>
+</ul>
+
+## 環境配置-Server端
+<ul>
+ <li>Server：Firebase Function (以下簡稱FF)</li>
+ <li>Provider：Firebase Cloud Message (以下簡稱FCM)</li>
+ <li>IDE：Visual Studio Code</li>
+ <li>Programming Language：Node.js</li>
+</ul>
+選用Firebase的Function作為Server有兩個原因：1.有API與SDK可省去開發時間 2.可發送跨平台推播<br>
+FCM是Google新推出的雲端推播服務，它可以藉由FF觸發，或從控制台 (Firebase Message) 發送<br>
+然後要特別說一下為什麼要強調iOS版本需要10以上，因為在10之後使用的推播方式已不同以往<br>
+Apple整合並重構了原本複雜的SDK，所以以下的程式碼都是10之後的版本
