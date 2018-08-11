@@ -15,6 +15,7 @@
 因此可依照需求來選擇推播類型，但目前大部分App都是使用遠程推播，因為提醒的對象選擇較多<br>
 所以這篇文章只會提到遠程推播的實作方式，如果想使用本地推播可以觀看這篇文章[本地推播實作](https://medium.com/@mikru168/ios-%E6%9C%AC%E5%9C%B0%E9%80%9A%E7%9F%A5-local-notification-b25229f279ec)<br>
 現在已經了解是否需要推播，以及該使用哪種類型之後，馬上就來看看遠程推播的原理吧！
+
 # 推播原理
 在iOS中開發遠程推播並不難，但往往讓人覺得麻煩，它就如同上架一樣需要設定、製作證書<br>
 零零總總的步驟包含：App端註冊與處理推播、製作Apple證書或金鑰、伺服器架設與發送推播<br>
@@ -37,6 +38,7 @@
 
 ![推播原理](https://i.imgur.com/WbRtr6q.png)
 ![推播原理2](https://i.imgur.com/W2DWWWI.png)
+
 # 環境配置與前置作業
 ## 環境配置-App端
 <ul>
@@ -50,9 +52,44 @@
  <li>Server：Firebase Function (以下簡稱FF)</li>
  <li>Provider：Firebase Cloud Message (以下簡稱FCM)</li>
  <li>IDE：Visual Studio Code</li>
- <li>Programming Language：Node.js</li>
+ <li>Programming Language：Node.js (JavaScript)</li>
 </ul>
+
 選用FF作為Server有兩個原因：(1) 有API與SDK可省去開發時間 (2) 可發送跨平台推播<br>
 FCM是Google新推出的雲端推播服務，它可以藉由FF觸發，或從控制台 (Firebase Message) 發送<br>
 然後要特別說一下為什麼要強調iOS版本需要10以上，因為在10之後使用的推播方式已不同以往<br>
 Apple整合並重構了原本複雜的SDK，所以以下的程式碼都是10之後的版本
+
+## 前置作業
+<ul>
+ <li>擁有一台iPhone手機 (因為推播只能用實機測試)</li>
+ <li>擁有開發者帳號 (因為要製作證書以及實機測試所以要有開發者帳號)</li>
+ <li>證書製作</li>
+ <li>App、Server配置FCM</li>
+</ul>
+
+證書製作與App配置FCM的部分可以觀看這篇文章[FCM推播服務](https://medium.com/@mikru168/ios-google-notification-firebase-cloud-message-c2849117be08)，之後也會補充證書的相關內容<br>
+以上兩個都完成後，馬上就來配置Server吧！<br>
+
+## 前置作業-Server配置FCM
+一、首先安裝Node.js<br>
+二、開啟終端機到專案底下輸入指令安裝[NPM](https://github.com/nodejs-tw/nodejs-wiki-book/blob/master/zh-tw/node_npm.rst)<br>
+`npm install`<br>
+三、在終端機輸入NPM指令安裝[Firebase CLI](https://firebase.google.com/docs/cli/)<br>
+`npm install -g firebase-tools`<br>
+四、輸入CLI指令登入Firebase帳號<br>
+`firebase login`<br>
+五、輸入CLI指令初始化專案<br>
+`firebase init`<br>
+此時終端機會詢問要安裝哪個功能到檔案中，請選擇Functions<br>
+![啟用功能](https://i.imgur.com/Fy37QTk.png)<br>
+Project Setup請選擇要連接雲端控制台中的哪個專案，這裡就選前面App配置FCM時的專案<br>
+![連結控制台專案](https://i.imgur.com/icV1iXt.png)<br>
+Functions Setup請選擇要使用哪種伺服器語言，這裡選擇JavaScript<br>
+![選擇伺服器語言](https://i.imgur.com/ZOKfdUK.png)<br>
+ESLint暫時不要，安裝NPM的相依模組選Y (也可之後再安裝)，接下來就會開始載入NPM模組<br>
+![安裝NPM模組](https://i.imgur.com/eiIiaGK.png)<br>
+結束後會顯示 Firebase initialization complete! 表示初始化完成<br>
+打開資料夾會發現自動產生了很多檔案，這裡提一下比較重要的檔案<br>
+index.js是撰寫程式碼的檔案，而package.json裡面放著相依模組的版本<br>
+![自動產生的資料](https://i.imgur.com/DPIbfCR.png)<br>
