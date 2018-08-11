@@ -73,23 +73,32 @@ Apple整合並重構了原本複雜的SDK，所以以下的程式碼都是10之�
 
 ## 前置作業-Server配置FCM
 一、首先安裝Node.js<br>
+
 二、開啟終端機到專案底下輸入指令安裝[NPM](https://github.com/nodejs-tw/nodejs-wiki-book/blob/master/zh-tw/node_npm.rst)<br>
 `npm install`<br>
+
 三、在終端機輸入NPM指令安裝[Firebase CLI](https://firebase.google.com/docs/cli/)<br>
 `npm install -g firebase-tools`<br>
+
 四、輸入CLI指令登入Firebase帳號<br>
 `firebase login`<br>
+
 五、輸入CLI指令初始化專案<br>
 `firebase init`<br>
+
 此時終端機會詢問要安裝哪個功能到檔案中，請選擇Functions<br>
 ![啟用功能](https://i.imgur.com/Fy37QTk.png)<br>
+
 Project Setup請選擇要連接雲端控制台中的哪個專案，這裡就選前面App配置FCM時的專案<br>
 ![連結控制台專案](https://i.imgur.com/icV1iXt.png)<br>
+
 Functions Setup請選擇要使用哪種伺服器語言，這裡選擇JavaScript<br>
 ![選擇伺服器語言](https://i.imgur.com/ZOKfdUK.png)<br>
+
 ESLint暫時不要，安裝NPM的相依模組選Y (也可之後再安裝)，接下來就會開始載入NPM模組<br>
 ![安裝NPM模組](https://i.imgur.com/eiIiaGK.png)<br>
+
 結束後會顯示 Firebase initialization complete! 表示初始化完成<br>
 打開資料夾會發現自動產生了很多檔案，這裡提一下比較重要的檔案<br>
 index.js是撰寫程式碼的檔案，而package.json裡面放著相依模組的版本<br>
-![自動產生的資料](https://i.imgur.com/DPIbfCR.png)<br>
+![自動產生的資料](https://i.imgur.com/yfZAywV.png)<br>
