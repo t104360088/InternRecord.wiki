@@ -102,3 +102,10 @@ ESLint暫時不要，安裝NPM的相依模組選Y (也可之後再安裝)，接�
 打開資料夾會發現自動產生了很多檔案，這裡提一下比較重要的檔案<br>
 index.js是撰寫程式碼的檔案，而package.json裡面放著相依模組的版本<br>
 ![自動產生的資料](https://i.imgur.com/yfZAywV.png)<br>
+
+# 推播實作
+## 推播實作-App端
+配置有完成的話，基本上就可以開始使用相應的程式碼，但在此之前先在Podfile加入這段<br>
+`pod 'Firebase/Database'` 然後再`pod install`下載模組<br>
+這個範例中會在App端傳送資料到Firebase Database (以下簡稱DB)<br>
+當DB一有資料就觸發FF，然後FF會取得DB中的Token，發送推播到該裝置中<br>
