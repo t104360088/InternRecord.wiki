@@ -109,3 +109,149 @@ index.js是撰寫程式碼的檔案，而package.json裡面放著相依模組的
 `pod 'Firebase/Database'` 然後再`pod install`下載模組<br>
 這個範例中會在App端傳送資料到Firebase Database (以下簡稱DB)<br>
 當DB一有資料就觸發FF，然後FF會取得DB中的Token，發送推播到該裝置中<br>
+
+### MessageManager.swift
+創建一個MessageManager類，裡面放著與推播相關的內容，如：權限、註冊、接收<br>
+```swift
+import Foundation
+import UserNotifications
+import Firebase
+
+class MessageManager: NSObject,
+UNUserNotificationCenterDelegate, MessagingDelegate {
+    
+    private static var mInstance: MessageManager?
+    var isMessageEnable = true
+    
+    // MARK: Public method
+    static func sharedInstance() -> MessageManager {
+        if mInstance == nil {
+            mInstance = MessageManager()
+        }
+        return mInstance!
+    }
+    
+    //取得User設定的通知權限(denied拒絕、authorized允許、notDetermined沒有決定)，唯一可判斷目前User權限狀態的方法
+    func getMessengerStatus() {
+        UNUserNotificationCenter.current().getNotificationSettings { (settings) in
+            self.isMessageEnable = (settings.authorizationStatus != .denied) ? true : false
+
+            if settings.authorizationStatus == .notDetermined {
+                DispatchQueue.main.async {
+                    self.setupMessenger()
+                }
+            }
+        }
+        UIApplication.shared.registerForRemoteNotifications() //註冊推播，每次註冊因應token會不定期更換
+    }
+    
+    //取得FCMToken，deviceToken是屬於APNs辨識用，在FCM中也有專屬的Token
+    func getFcmToken() -> String? {
+        return Messaging.messaging().fcmToken
+    }
+    
+    //開啟App推播權限設定畫面
+    func openAppSetting() {
+        let url = URL(string: UIApplicationOpenSettingsURLString)!
+        if UIApplication.shared.canOpenURL(url) {
+            UIApplication.shared.open(url, options: [:], completionHandler: nil)
+        }
+    }
+    
+    //向使用者請求推播權限
+    private func setupMessenger() {
+        
+        UNUserNotificationCenter.current().delegate = self
+        //要求推播中的哪些權限(alert提示內容、badge角標數字、sound音效)
+        let authOptions: UNAuthorizationOptions = [.alert, .badge, .sound]
+        UNUserNotificationCenter.current().requestAuthorization(
+            options: authOptions,
+            completionHandler: {_, _ in })
+        
+        Messaging.messaging().delegate = self //FCM委派
+    }
+
+    //接收到推播後的相關方法
+    //當App在前景模式下收到推播時的處理，這裡設定成也同樣顯示推播
+    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification, withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+        completionHandler([.badge, .sound, .alert])
+    }
+    
+    //當User點擊推播後的處理，預設為開啟App
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
+        completionHandler()
+    }
+}
+```
+
+### DatabaseManager.swift
+創建一個DatabaseManager類，主要實現將FCMToken上傳到雲端資料庫<br>
+```swift
+import Foundation
+import Firebase
+
+class DatabaseManager: NSObject {
+    private static var mInstance: DatabaseManager?
+    private var dbRef: DatabaseReference?
+    
+    override private init() {
+        super.init()
+        self.dbRef = Database.database().reference()
+    }
+    
+    // MARK: Public method
+    static func sharedInstance() -> DatabaseManager {
+        if mInstance == nil {
+            mInstance = DatabaseManager()
+        }
+        return mInstance!
+    }
+    
+    func uploadToken(_ token: String) {
+        dbRef?.child("token").setValue(token)
+    }
+}
+```
+
+### AlertHelper.swift
+創建一個AlertHelper類，來擴充UIAlertController類，主要擴充了警告視窗的相關操作<br>
+```swift
+import Foundation
+import UIKit
+
+typealias AlertActionType = (UIAlertAction?) -> ()
+extension UIAlertController {
+    
+    //MARK: Alert
+    class func alert(title: String? = "提示", message: String?) -> UIAlertController  {
+        let alertController = UIAlertController(title: title, message: message, preferredStyle: .alert)
+        return alertController
+    }
+    
+    //MARK: Actions
+    func cancelHandle(title: String? = "取消", style: UIAlertActionStyle? = .cancel, alertAction: AlertActionType?) -> UIAlertController {
+        
+        let alert = UIAlertAction(title: title, style: style!) { (action) in
+            if alertAction != nil{
+                alertAction!(action)
+            }
+        }
+        self.addAction(alert)
+        return self
+    }
+    
+    func otherHandle(title: String? = "確定", style: UIAlertActionStyle? = .default, alertAction: AlertActionType?) -> UIAlertController {
+        let alert = UIAlertAction(title: title, style: style!) { (action) in
+            if alertAction != nil{
+                alertAction!(action)
+            }
+        }
+        self.addAction(alert)
+        return self
+    }
+    
+    func show(currentVC: UIViewController)  {
+        currentVC.present(self, animated: true, completion: nil)
+    }
+}
+```
