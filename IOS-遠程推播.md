@@ -397,3 +397,21 @@ exports.onCreateLeave = functions.database.ref('token')
       });
   }
 ```
+
+# 成果展示
+### 開啟App後，會詢問User是否允許推播
+![權限要求](https://i.loli.net/2018/08/15/5b73cdbaabcfb.jpg)<br>
+### 若不允許，下次開啟App後會顯示提醒
+![提醒視窗](https://i.loli.net/2018/08/15/5b73cdbab68e8.jpg)<br>
+### 點擊確定後，前往設定權限畫面
+![設定權限](https://i.loli.net/2018/08/15/5b73cdbabf410.jpg)<br>
+### 允許權限後回到App，會發送資料到Firebase控制台的DB
+![DB控制台](https://i.loli.net/2018/08/15/5b73d05ba2a33.png)<br>
+### FF因DB有資料創建而觸發，並發送推播給APNs
+![FF控制台](https://i.loli.net/2018/08/15/5b73d05ba45de.png)<br>
+### APNs將推播發送給裝置
+![推播呈現](https://i.loli.net/2018/08/15/5b73d2ad19b6b.jpg)<br>
+
+
+
+
