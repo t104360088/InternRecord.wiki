@@ -29,8 +29,8 @@
 
 以下是推播的原理概述
 <ol>
- <li>手機開啟App後，App向User請求推播權限，允許推播後，手機會發送App的SSL憑證給APNs</li>
- <li>APNs確認憑證正確後建立通道（Socket）並回送一個DevcieToken</li>
+ <li>手機開啟App後，App向User請求推播權限，允許推播後，手機會發送裝置的ID給APNs</li>
+ <li>APNs確認該ID的SSL憑證正確後建立通道（Socket）並回送一個DevcieToken</li>
  <li>手機將DeviceToken給App進行處理，一般來說會將它存到雲端資料庫，當要發送推播時再取得</li>
  <li>當要發送推播時，Provider取得雲端資料庫中的DeviceToken，將推播內容交給APNs</li>
  <li>APNs會統一控管所有推播，取得推播內容中的DeviceToken，最後發送給指定的裝置</li>
@@ -104,14 +104,16 @@ index.js是撰寫程式碼的檔案，而package.json裡面放著相依模組的
 ![自動產生的資料](https://i.imgur.com/yfZAywV.png)<br>
 
 # 推播實作
-## 推播實作-App端
-配置有完成的話，基本上就可以開始使用相應的程式碼，但在此之前先在Podfile加入這段<br>
-`pod 'Firebase/Database'` 然後再`pod install`下載模組<br>
-這個範例中會在App端傳送資料到Firebase Database (以下簡稱DB)<br>
-當DB一有資料就觸發FF，然後FF會取得DB中的Token，發送推播到該裝置中<br>
+配置完成就能開始實作，此範例會從App端傳送資料到Firebase Database (以下簡稱DB)<br>
+當DB一有資料就觸發FF，然後FF會取得DB中的Token，發送推播訊息到該裝置<br>
+所以要先到App專案下的Podfile加入這段`pod 'Firebase/Database'`<br>
+然後再開啟終端機到專案下輸入`pod install`下載模組<br>
 
+## 推播實作-App端
 ### MessageManager.swift
 創建一個MessageManager類，裡面放著與推播相關的內容，如：權限、註冊、接收<br>
+DeviceToken會更新，例如：當App被卸除，所以每次都應註冊推播獲取新的Token<br>
+FCMToken是FCM專用的，也類似DeviceToken，所以它也會隨DeviceToken而更新<br>
 ```swift
 import Foundation
 import UserNotifications
@@ -123,6 +125,11 @@ UNUserNotificationCenterDelegate, MessagingDelegate {
     private static var mInstance: MessageManager?
     var isMessageEnable = true
     
+    private override init() {
+        //註冊推播，告訴APNs這個App要註冊推播，每次啟動App都應調用，因token會不定期更換
+        UIApplication.shared.registerForRemoteNotifications()
+    }
+    
     // MARK: Public method
     static func sharedInstance() -> MessageManager {
         if mInstance == nil {
@@ -131,7 +138,7 @@ UNUserNotificationCenterDelegate, MessagingDelegate {
         return mInstance!
     }
     
-    //取得User設定的通知權限(denied拒絕、authorized允許、notDetermined沒有決定)，唯一可判斷目前User權限狀態的方法
+    //取得User設定的通知權限(denied拒絕、authorized允許、notDetermined沒有決定)
     func getMessengerStatus() {
         UNUserNotificationCenter.current().getNotificationSettings { (settings) in
             self.isMessageEnable = (settings.authorizationStatus != .denied) ? true : false
@@ -142,7 +149,6 @@ UNUserNotificationCenterDelegate, MessagingDelegate {
                 }
             }
         }
-        UIApplication.shared.registerForRemoteNotifications() //註冊推播，每次註冊因應token會不定期更換
     }
     
     //取得FCMToken，deviceToken是屬於APNs辨識用，在FCM中也有專屬的Token
@@ -158,10 +164,10 @@ UNUserNotificationCenterDelegate, MessagingDelegate {
         }
     }
     
-    //向使用者請求推播權限
+    //向使用者請求推播權限，通常在第一次使用App就會詢問
     private func setupMessenger() {
-        
         UNUserNotificationCenter.current().delegate = self
+        
         //要求推播中的哪些權限(alert提示內容、badge角標數字、sound音效)
         let authOptions: UNAuthorizationOptions = [.alert, .badge, .sound]
         UNUserNotificationCenter.current().requestAuthorization(
@@ -170,8 +176,7 @@ UNUserNotificationCenterDelegate, MessagingDelegate {
         
         Messaging.messaging().delegate = self //FCM委派
     }
-
-    //接收到推播後的相關方法
+    
     //當App在前景模式下收到推播時的處理，這裡設定成也同樣顯示推播
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification, withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
         completionHandler([.badge, .sound, .alert])
@@ -255,3 +260,81 @@ extension UIAlertController {
     }
 }
 ```
+
+### AppDelegate.swift
+修改AppDelegate類，增加Firebase配置、啟動App時取得推播權限狀態、上傳FCMToken<br>
+```swift
+import UIKit
+import Firebase //匯入Firebase模組
+
+@UIApplicationMain
+class AppDelegate: UIResponder, UIApplicationDelegate {
+
+    var window: UIWindow?
+
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
+        FirebaseApp.configure() //配置Firebase
+        MessageManager.sharedInstance().getMessengerStatus() //取得推播權限狀態
+        return true
+    }
+
+    func applicationWillResignActive(_ application: UIApplication) {
+    }
+
+    func applicationDidEnterBackground(_ application: UIApplication) {
+    }
+
+    func applicationWillEnterForeground(_ application: UIApplication) {
+    }
+
+    func applicationDidBecomeActive(_ application: UIApplication) {
+    }
+
+    func applicationWillTerminate(_ application: UIApplication) {
+    }
+    
+    //當推播註冊成功就會調用，並取得deviceToken，一有deviceToken就會產生FCMToken
+    func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+        let fcmToken = MessageManager.sharedInstance().getFcmToken() //取得FCMToken
+        DatabaseManager.sharedInstance().uploadToken(fcmToken!) //上傳到Firebase
+    }
+}
+```
+
+### ViewController.swift
+修改ViewController類，增加未開啟推播時的提醒視窗<br>
+```swift
+import UIKit
+
+class ViewController: UIViewController {
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+        //確保在主線程中執行
+        DispatchQueue.main.async {
+            //判斷推播權限設定的狀態，如果是不允許則跳出提醒，按確定後前往設定權限畫面
+            if !MessageManager.sharedInstance().isMessageEnable {
+                self.showAlert(message: "為了避免遺漏重要訊息\n請點選確定以打開通知功能", completion:
+                    {
+                        MessageManager.sharedInstance().openAppSetting()
+                })
+            }
+        }
+    }
+
+    override func didReceiveMemoryWarning() {
+        super.didReceiveMemoryWarning()
+    }
+    
+    //提醒視窗
+    func showAlert(message: String!, completion:@escaping () -> Void) {
+        UIAlertController.alert(message: message).otherHandle(alertAction: { (action) in
+            completion()
+        }).cancelHandle(alertAction: nil ).show(currentVC: self)
+    }
+}
+```
+
+## 推播實作-Server端
+### index.js
