@@ -339,12 +339,13 @@ class ViewController: UIViewController {
 ## 推播實作-Server端
 ### index.js
 開啟index.js，增加FF的觸發方式、推播訊息內容<br>
+完成後開啟終端機到functions資料夾下輸入`firebase deploy`將程式部署到Firebase<br>
 ```node.js
 //引用模組
 const functions = require('firebase-functions');
 const admin = require('firebase-admin');
 
-//初始化
+//管理員初始化
 try {admin.initializeApp();} catch(e) {}
 
 //Functions控制台顯示名稱、當DB的token被創建則觸發
@@ -386,7 +387,7 @@ exports.onCreateLeave = functions.database.ref('token')
       token: recipient
     };
 
-    //寄送推播後的回應顯示在控制台
+    //管理員寄送推播後的回應顯示在控制台
     admin.messaging().send(message)
       .then((response) => {
         // Response is a message ID string.
@@ -412,6 +413,24 @@ exports.onCreateLeave = functions.database.ref('token')
 ### APNs將推播發送給裝置
 ![推播呈現](https://i.loli.net/2018/08/15/5b73d2ad19b6b.jpg)<br>
 
+# 問題處理
+## Error: EACCES: permission denied
+![Error: EACCES: permission denied](https://i.imgur.com/rW7b2hz.png)<br>
+這個問題在使用npm安裝套件的時候常常出現，其實只是因為沒有權限安裝<br>
+可以再指令前方加上`sudo`，表示以管理員權限執行，此時終端會要求輸入密碼<br>
 
+## Error: Could not build Objective-C module 'Firebase'
+在import模組的時候有可能會發生這個小問題，可再次下載模組並匯入<br>
+如果確定有模組，可以嘗試使用`command+B`重新Build一次專案<br>
+
+# 文章參考
+DeviceToken相關介紹：https://www.jianshu.com/p/db9b04335d8b<br>
+彼得潘推播教學：https://www.appcoda.com.tw/push-notification/<br>
+法蘭克FCM教學：https://goo.gl/NGfXcT<br>
+法蘭克本地推播：https://goo.gl/iryFhp<br>
+推播相關教學：http://www.itread01.com/articles/1476217014.html<br>
+取得User推播權限狀態：https://goo.gl/mJiTjk<br>
+Apple官方推播文件：https://goo.gl/S3QPik<br>
+FirebaseAdminFCM官方文件：https://goo.gl/qoSZ7K<br>
 
 
