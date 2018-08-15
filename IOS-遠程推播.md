@@ -107,7 +107,9 @@ index.js是撰寫程式碼的檔案，而package.json裡面放著相依模組的
 配置完成就能開始實作，此範例會從App端傳送資料到Firebase Database (以下簡稱DB)<br>
 當DB一有資料就觸發FF，然後FF會取得DB中的Token，發送推播訊息到該裝置<br>
 所以要先到App專案下的Podfile加入這段`pod 'Firebase/Database'`<br>
-然後再開啟終端機到專案下輸入`pod install`下載模組<br>
+然後再開啟終端機到專案下輸入`pod install`下載模組<br><br>
+[範例連結](https://github.com/t104360088/InternRecord/tree/master/message)<br>
+使用範例需安裝CocoaPods、NPM、配置Firebase專案<br>
 
 ## 推播實作-App端
 ### MessageManager.swift
