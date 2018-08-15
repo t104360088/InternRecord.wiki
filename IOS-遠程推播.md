@@ -1,4 +1,15 @@
-# 推播的目的
+# 內容大綱
+<ul>
+ <li><a href = #1>推播的目的</a></li>
+ <li><a href = #2>推播原理</a></li>
+ <li><a href = #3>環境配置與前置作業</a></li>
+ <li><a href = #4>推播實作</a></li>
+ <li><a href = #5>成果展示</a></li>
+ <li><a href = #6>問題處理</a></li>
+ <li><a href = #7>文章參考</a></li>
+</ul>
+
+# <a name = "1">推播的目的</a>
 在做推播之前，先來了解一下，推播的目的是什麼，才能了解自己是否真的需要『 推播 』<br>
 所謂的『 推播 』就是發送通知給裝有這個App的裝置，如右圖[推播顯示](https://i.imgur.com/6kWdbmH.jpg?1)<br>
 但這並不代表App用戶 (以下簡稱User) 一定收得到訊息，因為我們無法知道每個User的使用方式<br>
@@ -16,7 +27,7 @@
 所以這篇文章只會提到遠程推播的實作方式，如果想使用本地推播可以觀看這篇文章[本地推播實作](https://medium.com/@mikru168/ios-%E6%9C%AC%E5%9C%B0%E9%80%9A%E7%9F%A5-local-notification-b25229f279ec)<br>
 現在已經了解是否需要推播，以及該使用哪種類型之後，馬上就來看看遠程推播的原理吧！
 
-# 推播原理
+# <a name = "2">推播原理</a>
 在iOS中開發遠程推播並不難，但往往讓人覺得麻煩，它就如同上架一樣需要設定、製作證書<br>
 零零總總的步驟包含：App端註冊與處理推播、製作Apple證書或金鑰、伺服器架設與發送推播<br>
 但是不用緊張，下面會依依實作給大家看，在了解原理之前，先解釋幾個待會會出現的專有名詞<br>
@@ -39,7 +50,7 @@
 ![推播原理](https://i.imgur.com/WbRtr6q.png)
 ![推播原理2](https://i.imgur.com/W2DWWWI.png)
 
-# 環境配置與前置作業
+# <a name = "3">環境配置與前置作業</a>
 ## 環境配置-App端
 <ul>
  <li>IDE：Xcode 9</li>
@@ -103,7 +114,7 @@ ESLint暫時不要，安裝NPM的相依模組選Y (也可之後再安裝)，接�
 index.js是撰寫程式碼的檔案，而package.json裡面放著相依模組的版本<br>
 ![自動產生的資料](https://i.imgur.com/yfZAywV.png)<br>
 
-# 推播實作
+# <a name = "4">推播實作</a>
 配置完成就能開始實作，此範例會從App端傳送資料到Firebase Database (以下簡稱DB)<br>
 當DB一有資料就觸發FF，然後FF會取得DB中的Token，發送推播訊息到該裝置<br>
 所以要先到App專案下的Podfile加入這段`pod 'Firebase/Database'`<br>
@@ -401,7 +412,7 @@ exports.onCreateLeave = functions.database.ref('token')
   }
 ```
 
-# 成果展示
+# <a name = "5">成果展示</a>
 ### 開啟App後，會詢問User是否允許推播
 ![權限要求](https://i.loli.net/2018/08/15/5b73cdbaabcfb.jpg)<br>
 ### 若不允許，下次開啟App後會顯示提醒
@@ -415,7 +426,7 @@ exports.onCreateLeave = functions.database.ref('token')
 ### APNs將推播發送給裝置
 ![推播呈現](https://i.loli.net/2018/08/15/5b73d2ad19b6b.jpg)<br>
 
-# 問題處理
+# <a name = "6">問題處理</a>
 ## Error: EACCES: permission denied
 ![Error: EACCES: permission denied](https://i.imgur.com/rW7b2hz.png)<br>
 這個問題在使用npm安裝套件的時候常常出現，其實只是因為沒有權限安裝<br>
@@ -425,7 +436,7 @@ exports.onCreateLeave = functions.database.ref('token')
 在import模組的時候有可能會發生這個小問題，可再次下載模組並匯入<br>
 如果確定有模組，可以嘗試使用`command+B`重新Build一次專案<br>
 
-# 文章參考
+# <a name = "7">文章參考</a>
 DeviceToken相關介紹：https://www.jianshu.com/p/db9b04335d8b<br>
 彼得潘推播教學：https://www.appcoda.com.tw/push-notification/<br>
 法蘭克FCM教學：https://goo.gl/NGfXcT<br>
