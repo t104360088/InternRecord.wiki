@@ -13,7 +13,8 @@ SQL因為要讓資料儲存跟取得容易，所以會用「關聯」的方式�
 * 屬於分散式資料庫
 * 採用CAP理論來設計
 
-NoSQL採用Key-Value資料模式來解決龐大資料的異動困難，擴展上容易<br>
+NoSQL通常採用Key-Value資料模式來解決龐大資料的異動困難，擴展上容易<br>
+除鍵值模式外，其他形式包含記憶體模式、圖學模式和文件模式等種類<br>
 但因其為分散式設計，會將資料分散複製到不同節點中，所以只保證最後資料會達到一致<br>
 每個節點各自也能異動資料，然後再彼此同步，同步過程就會有時間落差<br>
 若同時讀取不同節點上的資料，會發生資料不一致的情況，所以存在資料遺失的風險<br>
@@ -23,5 +24,6 @@ NoSQL採用Key-Value資料模式來解決龐大資料的異動困難，擴展上
 [閃開！讓專業的來：SQL 與 NoSQL](https://ithelp.ithome.com.tw/articles/10187443)<br>
 [關於NoSQL與SQL的區別](https://read01.com/GPnEx.html#.W426nJMzbOQ)<br>
 [了解NoSQL不可不知的5項觀念](https://www.ithome.com.tw/news/92506)<br>
+[快速認識4類主流NoSQL資料庫](https://www.ithome.com.tw/news/92507)<br>
 [SQL教學](https://www.fooish.com/sql/)<br>
 [維基百科](https://zh.wikipedia.org/wiki/%E6%95%B0%E6%8D%AE%E5%BA%93#%E6%95%B0%E6%8D%AE%E5%BA%93%E6%93%8D%E4%BD%9C:%E4%BA%8B%E5%8A%A1)<br>
