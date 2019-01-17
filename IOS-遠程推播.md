@@ -437,6 +437,7 @@ exports.onCreateLeave = functions.database.ref('token')
 如果確定有模組，可以嘗試使用`command+B`重新Build一次專案<br>
 
 # <a name = "7">文章參考</a>
+DeviceToken委派問題：https://stackoverflow.com/questions/9199935/didfailtoregisterforremotenotificationswitherror-user-refused-error<br>
 DeviceToken相關介紹：https://www.jianshu.com/p/db9b04335d8b<br>
 彼得潘推播教學：https://www.appcoda.com.tw/push-notification/<br>
 法蘭克FCM教學：https://goo.gl/NGfXcT<br>
