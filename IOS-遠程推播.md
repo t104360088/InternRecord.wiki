@@ -437,14 +437,14 @@ exports.onCreateLeave = functions.database.ref('token')
 如果確定有模組，可以嘗試使用`command+B`重新Build一次專案<br>
 
 # <a name = "7">文章參考</a>
-DeviceToken委派問題：https://stackoverflow.com/questions/9199935/didfailtoregisterforremotenotificationswitherror-user-refused-error<br>
-DeviceToken相關介紹：https://www.jianshu.com/p/db9b04335d8b<br>
-彼得潘推播教學：https://www.appcoda.com.tw/push-notification/<br>
-法蘭克FCM教學：https://medium.com/@mikru168/ios-google-notification-firebase-cloud-message-c2849117be08<br>
-法蘭克本地推播：https://medium.com/@mikru168/ios-%E6%9C%AC%E5%9C%B0%E9%80%9A%E7%9F%A5-local-notification-b25229f279ec<br>
-推播相關教學：http://www.itread01.com/articles/1476217014.html<br>
-取得User推播權限狀態：https://gist.github.com/jzucker2/31ace28514940fae047ec89a8317ba7c<br>
-Apple官方推播文件：https://developer.apple.com/library/archive/documentation/NetworkingInternet/Conceptual/RemoteNotificationsPG/index.html#//apple_ref/doc/uid/TP40008194-CH3-SW1<br>
-FirebaseAdminFCM官方文件：https://firebase.google.com/docs/cloud-messaging/admin/send-messages?hl=zh-cn<br>
+[DeviceToken委派問題](https://stackoverflow.com/questions/9199935/didfailtoregisterforremotenotificationswitherror-user-refused-error)<br>
+[DeviceToken相關介紹](https://www.jianshu.com/p/db9b04335d8b)<br>
+[彼得潘推播教學](https://www.appcoda.com.tw/push-notification/)<br>
+[法蘭克FCM教學](https://medium.com/@mikru168/ios-google-notification-firebase-cloud-message-c2849117be08)<br>
+[法蘭克本地推播](https://medium.com/@mikru168/ios-%E6%9C%AC%E5%9C%B0%E9%80%9A%E7%9F%A5-local-notification-b25229f279ec)<br>
+[推播相關教學](http://www.itread01.com/articles/1476217014.html)<br>
+[取得User推播權限狀態](https://gist.github.com/jzucker2/31ace28514940fae047ec89a8317ba7c)<br>
+[Apple官方推播文件](https://developer.apple.com/library/archive/documentation/NetworkingInternet/Conceptual/RemoteNotificationsPG/index.html#//apple_ref/doc/uid/TP40008194-CH3-SW1)<br>
+[FirebaseAdminFCM官方文件](https://firebase.google.com/docs/cloud-messaging/admin/send-messages?hl=zh-cn)<br>
 
 <br><a href="#top">回頂端</a>
