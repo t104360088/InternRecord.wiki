@@ -24,6 +24,7 @@ NoSQL通常採用Key-Value資料模式來解決龐大資料的異動困難，擴
 [閃開！讓專業的來：SQL 與 NoSQL](https://ithelp.ithome.com.tw/articles/10187443)<br>
 [關於NoSQL與SQL的區別](https://read01.com/GPnEx.html#.W426nJMzbOQ)<br>
 [了解NoSQL不可不知的5項觀念](https://www.ithome.com.tw/news/92506)<br>
+[淺談常見的NoSQL技術方案和選型](https://hk.saowen.com/a/7ff24e77b62b982177737e35ffd7809c7f11f177d6a137a648133816cf027a35)<br>
 [快速認識4類主流NoSQL資料庫](https://www.ithome.com.tw/news/92507)<br>
 [SQL教學](https://www.fooish.com/sql/)<br>
 [維基百科](https://zh.wikipedia.org/wiki/%E6%95%B0%E6%8D%AE%E5%BA%93#%E6%95%B0%E6%8D%AE%E5%BA%93%E6%93%8D%E4%BD%9C:%E4%BA%8B%E5%8A%A1)<br>
